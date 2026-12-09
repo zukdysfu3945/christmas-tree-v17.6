@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0B1222">
+<meta name="theme-color" content="#170F1E">
 <title>Merry Christmas · christmas-tree v17.6</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -12,7 +12,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #0B1222;
+    background: #170F1E;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -37,8 +37,8 @@
     font-weight: 400;
     font-size: clamp(28px, 4.6vw, 54px);
     letter-spacing: 0.06em;
-    color: #D0E0E5;
-    text-shadow: 0 0 24px rgba(170, 215, 230, 0.38), 0 0 6px rgba(220, 240, 245, 0.3);
+    color: #F3D3DC;
+    text-shadow: 0 0 24px rgba(255, 190, 210, 0.38), 0 0 6px rgba(255, 220, 230, 0.3);
     white-space: nowrap;
     animation: titleIn 2.4s ease-out 2.6s both;
   }
@@ -61,7 +61,7 @@
     font-size: 13px;
     letter-spacing: 0.5em;
     text-indent: 0.5em;
-    color: rgba(160, 170, 178, 0.34);
+    color: rgba(220, 170, 185, 0.34);
     filter: blur(1.6px);
     opacity: 0.6;
     pointer-events: none;
@@ -78,7 +78,7 @@
     font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
     font-size: 10px;
     letter-spacing: 0.14em;
-    color: rgba(190, 210, 220, 0.26);
+    color: rgba(230, 190, 200, 0.26);
     z-index: 3;
     pointer-events: none;
   }
@@ -106,8 +106,8 @@
   var W = 0, H = 0, DPR = 1;
   var cx = 0, cy = 0, R = 0, TH = 0;
 
-  var body = [];      // 树身银白粒子
-  var ribbons = [];  // 5 条螺旋银白灯带
+  var body = [];      // 树身粉色粒子
+  var ribbons = [];  // 5 条螺旋粉色灯带
   var orns = [];      // 挂饰
   var snow = [];
   var sparks = [];
@@ -140,11 +140,11 @@
   }
 
   function buildSprites() {
-    sprites.ice   = makeSprite(195, 55, 88);  // 冷白银
-    sprites.white = makeSprite(200, 28, 96);  // 亮白
-    sprites.gold  = makeSprite(45, 72, 58);   // 金 #D4AF37
-    sprites.red   = makeSprite(0,  72, 55);   // 红 #C82020
-    sprites.green = makeSprite(150, 62, 32);   // 深绿 #106030
+    sprites.ice   = makeSprite(340, 62, 82);  // 柔粉
+    sprites.white = makeSprite(345, 58, 93);  // 亮粉白
+    sprites.gold  = makeSprite(332, 62, 62);   // 玫瑰金
+    sprites.red   = makeSprite(350, 68, 60);   // 深玫红
+    sprites.green = makeSprite(318, 48, 58);   // 藕粉
   }
 
   // ===== 布局与几何 =====
@@ -291,21 +291,21 @@
   // ===== 背景：夜空 + 极光 =====
   function drawBackground() {
     var bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0,    '#0B1222');
-    bg.addColorStop(0.45, '#0A1120');
-    bg.addColorStop(0.78, '#08101C');
-    bg.addColorStop(1,    '#060C16');
+    bg.addColorStop(0,    '#170F1E');
+    bg.addColorStop(0.45, '#140D1B');
+    bg.addColorStop(0.78, '#100A16');
+    bg.addColorStop(1,    '#0B0710');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // 顶部极光：左紫蓝、右绿青，缓慢水平漂移
+    // 顶部极光：左粉紫、右暖粉，缓慢水平漂移
     ctx.globalCompositeOperation = 'lighter';
 
     var ax1 = W * 0.30 + Math.sin(time * 0.12) * W * 0.04;
     var ay1 = H * 0.18 + Math.cos(time * 0.10) * H * 0.02;
     var aur1 = ctx.createRadialGradient(ax1, ay1, 0, ax1, ay1, W * 0.34);
-    aur1.addColorStop(0,   'rgba(80, 16, 96, 0.30)');
-    aur1.addColorStop(0.5, 'rgba(52, 70, 150, 0.16)');
+    aur1.addColorStop(0,   'rgba(190, 60, 130, 0.30)');
+    aur1.addColorStop(0.5, 'rgba(150, 60, 140, 0.16)');
     aur1.addColorStop(1,   'rgba(0, 0, 0, 0)');
     ctx.save();
     ctx.translate(ax1, ay1);
@@ -320,8 +320,8 @@
     var ax2 = W * 0.72 + Math.cos(time * 0.10) * W * 0.04;
     var ay2 = H * 0.16 + Math.sin(time * 0.12) * H * 0.02;
     var aur2 = ctx.createRadialGradient(ax2, ay2, 0, ax2, ay2, W * 0.32);
-    aur2.addColorStop(0,   'rgba(16, 160, 112, 0.26)');
-    aur2.addColorStop(0.5, 'rgba(36, 170, 160, 0.14)');
+    aur2.addColorStop(0,   'rgba(255, 150, 180, 0.24)');
+    aur2.addColorStop(0.5, 'rgba(220, 110, 150, 0.13)');
     aur2.addColorStop(1,   'rgba(0, 0, 0, 0)');
     ctx.save();
     ctx.translate(ax2, ay2);
@@ -333,10 +333,10 @@
     ctx.fill();
     ctx.restore();
 
-    // 树身后方冷色氛围光
+    // 树身后方粉色氛围光
     var halo = ctx.createRadialGradient(cx, cy - TH * 0.42, 0, cx, cy - TH * 0.42, TH * 0.85);
-    halo.addColorStop(0,    'rgba(120, 170, 200, 0.12)');
-    halo.addColorStop(0.42, 'rgba(70, 110, 150, 0.06)');
+    halo.addColorStop(0,    'rgba(230, 150, 180, 0.12)');
+    halo.addColorStop(0.42, 'rgba(180, 100, 140, 0.06)');
     halo.addColorStop(1,    'rgba(0, 0, 0, 0)');
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, W, H);
@@ -357,8 +357,8 @@
     // 地面反光光池
     ctx.globalCompositeOperation = 'lighter';
     var pool = ctx.createRadialGradient(cx, gline, 0, cx, gline, R * 1.7);
-    pool.addColorStop(0,    'rgba(180, 220, 235, 0.13)');
-    pool.addColorStop(0.4,  'rgba(90, 140, 170, 0.06)');
+    pool.addColorStop(0,    'rgba(255, 190, 210, 0.13)');
+    pool.addColorStop(0.4,  'rgba(210, 130, 160, 0.06)');
     pool.addColorStop(1,    'rgba(0, 0, 0, 0)');
     ctx.save();
     ctx.translate(cx, gline);
@@ -375,7 +375,7 @@
       var phase = (time * 0.35 + r / 3) % 1;
       var rr = R * (0.35 + phase * 1.15);
       ctx.globalAlpha = (1 - phase) * 0.14;
-      ctx.strokeStyle = 'rgba(200, 230, 240, 0.8)';
+      ctx.strokeStyle = 'rgba(255, 210, 222, 0.8)';
       ctx.lineWidth = 1.2;
       ctx.save();
       ctx.translate(cx, gline);
@@ -491,9 +491,9 @@
     ctx.globalCompositeOperation = 'lighter';
 
     var glow = ctx.createRadialGradient(cx, topY, 0, cx, topY, TH * 0.30);
-    glow.addColorStop(0,   'rgba(235, 248, 255, ' + (0.55 * pulse) + ')');
-    glow.addColorStop(0.3, 'rgba(180, 220, 240, ' + (0.18 * pulse) + ')');
-    glow.addColorStop(1,   'rgba(160, 210, 240, 0)');
+    glow.addColorStop(0,   'rgba(255, 235, 242, ' + (0.55 * pulse) + ')');
+    glow.addColorStop(0.3, 'rgba(255, 190, 215, ' + (0.18 * pulse) + ')');
+    glow.addColorStop(1,   'rgba(240, 170, 205, 0)');
     ctx.fillStyle = glow;
     ctx.beginPath();
     ctx.arc(cx, topY, TH * 0.30, 0, TAU);
@@ -505,9 +505,9 @@
       ctx.translate(cx, topY);
       ctx.rotate(k * Math.PI / 4);
       var beam = ctx.createLinearGradient(-TH * 0.22, 0, TH * 0.22, 0);
-      beam.addColorStop(0,   'rgba(235, 248, 255, 0)');
+      beam.addColorStop(0,   'rgba(255, 235, 242, 0)');
       beam.addColorStop(0.5, 'rgba(255, 255, 255, ' + (0.36 * pulse) + ')');
-      beam.addColorStop(1,   'rgba(235, 248, 255, 0)');
+      beam.addColorStop(1,   'rgba(255, 235, 242, 0)');
       ctx.fillStyle = beam;
       ctx.fillRect(-TH * 0.22, -1.1, TH * 0.44, 2.2);
       ctx.restore();
@@ -527,8 +527,8 @@
     ctx.closePath();
     var sg = ctx.createLinearGradient(cx, topY - outer, cx, topY + outer);
     sg.addColorStop(0, '#ffffff');
-    sg.addColorStop(0.55, '#eaf6ff');
-    sg.addColorStop(1, '#cfe8f5');
+    sg.addColorStop(0.55, '#ffeef4');
+    sg.addColorStop(1, '#ffd6e4');
     ctx.fillStyle = sg;
     ctx.fill();
 
@@ -549,7 +549,7 @@
       ctx.globalAlpha = Math.max(0.05, a);
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, TAU);
-      ctx.fillStyle = '#eaf4ff';
+      ctx.fillStyle = '#ffeef3';
       ctx.fill();
     }
     ctx.globalAlpha = 1;
